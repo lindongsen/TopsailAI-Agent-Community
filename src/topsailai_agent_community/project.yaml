@@ -1,0 +1,42 @@
+---
+maintainer: AI
+author: DawsonLin
+workspace: "."
+ProjectFolder: "."
+ProjectRootFolder: "../.."
+ProjectCode: agent_community
+programming_language: go
+references:
+  - docs/API.md
+  - docs/Environment_Variables.md
+---
+
+# Project: agent_community
+
+A shared space where people and AI agents talk in the same group. One member is
+appointed to coordinate the group, and it decides when another agent should
+speak. Several servers can run at once and still behave as one community.
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `src/topsailai_agent_community/` | Go module `github.com/topsailai/agent-community` |
+| `src/topsailai_agent_community/cmd/server/` | HTTP server entry point |
+| `src/topsailai_agent_community/cmd/cli/` | Interactive terminal client |
+| `src/topsailai_agent_community/cmd/cli_chat/` | Chat-only terminal client |
+| `src/topsailai_agent_community/cmd/natsctl/` | Message bus control utility |
+| `src/topsailai_agent_community/internal/api/` | HTTP handlers and routing |
+| `src/topsailai_agent_community/internal/services/` | Business logic |
+| `src/topsailai_agent_community/internal/models/` | Persisted data models |
+| `src/topsailai_agent_community/internal/trigger/` | Decides when an agent speaks |
+| `src/topsailai_agent_community/internal/workpool/` | Bounds concurrent agent work |
+| `src/topsailai_agent_community/tests/integration/` | Tests driving the real service |
+| `src/topsailai_agent_community/docs/` | Interface reference, environment keys, cases |
+| `src/topsailai_agent_community/.task/` | Plan, review and check artifacts maintained by AI |
+
+## Prerequisite
+
+The service needs a PostgreSQL database and a NATS server with JetStream
+enabled. Both are external; nothing is bundled. See
+`src/topsailai_agent_community/docs/DEVELOPMENT.md`.

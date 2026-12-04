@@ -1,0 +1,31 @@
+# Build output
+bin/
+build/output/
+
+# Task artifacts and temporary files
+.task/
+.tmp/
+
+# Generated API key files contain plaintext secrets
+*.acs
+
+# Python byte-compiled files and caches used by the integration suite
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Runtime state produced by the integration suite
+**/tests/integration/.topsailai/
+**/tests/integration/server.log
+**/tests/integration/*.db
+
+# Editor/IDE
+# .idea/
+# .vscode/
